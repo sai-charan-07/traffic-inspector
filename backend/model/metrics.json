@@ -1,0 +1,163 @@
+{
+ "split": "random 80/20 hold-out of KDDTrain+ (125,973 rows)",
+ "rows_train": 100778,
+ "rows_test": 25195,
+ "binary": {
+  "accuracy": 0.9950386981543957,
+  "precision": 0.991442853511819,
+  "recall": 0.9979532662459492,
+  "f1": 0.994687407029623,
+  "mcc": 0.9900525705924608
+ },
+ "multiclass_accuracy": 0.9942845802738639,
+ "per_class": {
+  "DoS": {
+   "precision": 0.9982578397212544,
+   "recall": 0.9980404964075767,
+   "f1-score": 0.9981491562329886,
+   "support": 9186.0
+  },
+  "Probe": {
+   "precision": 0.9738947368421053,
+   "recall": 0.9922779922779923,
+   "f1-score": 0.9830004249893752,
+   "support": 2331.0
+  },
+  "R2L": {
+   "precision": 0.8398268398268398,
+   "recall": 0.9748743718592965,
+   "f1-score": 0.9023255813953488,
+   "support": 199.0
+  },
+  "U2R": {
+   "precision": 0.6153846153846154,
+   "recall": 0.8,
+   "f1-score": 0.6956521739130435,
+   "support": 10.0
+  },
+  "normal": {
+   "precision": 0.9982078853046595,
+   "recall": 0.9925012992798278,
+   "f1-score": 0.995346413015152,
+   "support": 13469.0
+  },
+  "accuracy": 0.9942845802738639,
+  "macro avg": {
+   "precision": 0.8851143834158949,
+   "recall": 0.9515388319649386,
+   "f1-score": 0.9148947499091816,
+   "support": 25195.0
+  },
+  "weighted avg": {
+   "precision": 0.9945737861363856,
+   "recall": 0.9942845802738639,
+   "f1-score": 0.9943723869475831,
+   "support": 25195.0
+  }
+ },
+ "classes": [
+  "DoS",
+  "Probe",
+  "R2L",
+  "U2R",
+  "normal"
+ ],
+ "confusion_matrix": [
+  [
+   9168,
+   13,
+   0,
+   0,
+   5
+  ],
+  [
+   4,
+   2313,
+   0,
+   0,
+   14
+  ],
+  [
+   0,
+   0,
+   194,
+   1,
+   4
+  ],
+  [
+   0,
+   0,
+   1,
+   8,
+   1
+  ],
+  [
+   12,
+   49,
+   36,
+   4,
+   13368
+  ]
+ ],
+ "selected_features": [
+  "duration",
+  "service",
+  "dst_bytes",
+  "hot",
+  "num_failed_logins",
+  "num_root",
+  "num_shells",
+  "num_access_files",
+  "count",
+  "srv_rerror_rate",
+  "dst_host_same_srv_rate",
+  "dst_host_same_src_port_rate",
+  "dst_host_srv_diff_host_rate",
+  "dst_host_srv_serror_rate",
+  "dst_host_rerror_rate"
+ ],
+ "n_selected": 15,
+ "n_total": 41,
+ "top_encoded_features": [
+  {
+   "name": "count",
+   "importance": 0.10648393416564599
+  },
+  {
+   "name": "dst_host_same_srv_rate",
+   "importance": 0.09546270568969509
+  },
+  {
+   "name": "dst_host_srv_serror_rate",
+   "importance": 0.08930019066525856
+  },
+  {
+   "name": "dst_host_same_src_port_rate",
+   "importance": 0.08654765169759127
+  },
+  {
+   "name": "dst_host_rerror_rate",
+   "importance": 0.06695329762485354
+  },
+  {
+   "name": "duration",
+   "importance": 0.06525768455774601
+  },
+  {
+   "name": "dst_host_srv_diff_host_rate",
+   "importance": 0.06335223034943509
+  },
+  {
+   "name": "service=ftp_data",
+   "importance": 0.05735064001311064
+  },
+  {
+   "name": "service=http",
+   "importance": 0.053725087878917874
+  },
+  {
+   "name": "hot",
+   "importance": 0.05164404226490354
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+["duration", "service", "dst_bytes", "hot", "num_failed_logins", "num_root", "num_shells", "num_access_files", "count", "srv_rerror_rate", "dst_host_same_srv_rate", "dst_host_same_src_port_rate", "dst_host_srv_diff_host_rate", "dst_host_srv_serror_rate", "dst_host_rerror_rate"]
