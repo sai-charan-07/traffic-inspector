@@ -124,7 +124,7 @@ table.cmp th,table.cmp td{vertical-align:top}table.cmp td:first-child{font-weigh
 .person:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(91,140,255,.08)}
 .person:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .avatar{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 17px var(--head);color:#fff;background:linear-gradient(135deg,hsl(var(--h) 80% 58%),hsl(calc(var(--h) + 50) 75% 50%))}
-.person b{display:block}.person small{color:var(--mute)}
+.person b{display:block}.person small{display:block;color:var(--mute)}
 .badge{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:99px;border:1px solid var(--accent);color:var(--accent)}.badge.n{border-color:var(--warn);color:var(--warn)}
 .modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(3,6,14,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px;animation:fade .25s both}
 .mcard{width:min(460px,100%);background:#111a30;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .35s both;position:relative}
@@ -135,6 +135,25 @@ dl.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0 0;
 .verdict.bad{color:var(--bad);background:rgba(255,93,108,.08)}.verdict.ok{color:var(--ok);background:rgba(52,214,160,.08)}.verdict span{color:var(--mute)}
 .reason p{margin:6px 0;font-size:14px}.reason{margin-bottom:12px}
 .foot{color:var(--mute);font-size:12px;text-align:center}
+.wrap>*,.step>div,.panel{min-width:0}.tw{max-width:100%}table.cmp td:first-child{white-space:normal}@media(min-width:700px){table.cmp td:first-child{white-space:nowrap}}
+
+header.top .nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}.nav a{white-space:nowrap}
+.grid2w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px}
+.hb{display:grid;grid-template-columns:150px 1fr 76px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.hb>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.hb .t span{display:block;height:100%;width:0;background:var(--c);transition:width 1s cubic-bezier(.2,.8,.2,1)}.hb .t.dual{display:flex}.hb em{font-style:normal;color:var(--mute);text-align:right}
+.fl{margin:12px 0}.fl b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb2{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center;margin-top:4px}
+.hb2 .t{height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.hb2 .t span{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}.hb2 small{color:var(--mute);text-align:right}
+.gauge{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:10px}.gauge>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px}.gauge b{display:block;font:700 22px var(--head)}.gauge small{color:var(--mute)}
+select{font:inherit;background:rgba(7,11,22,.6);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+tr.atk td{background:rgba(255,93,108,.07)}tr.fresh{animation:rowin .45s both}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.xai2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}@media(max-width:860px){.xai2{grid-template-columns:1fr}}
+.sh{font:600 14px var(--head);margin:16px 0 6px}.xai2 .panel>h2{margin-bottom:2px}
+svg.arch{width:100%;min-width:820px;height:auto}.nd rect{fill:rgba(91,140,255,.10);stroke:#5b8cff;stroke-width:1.4}.nd.dash rect{fill:rgba(255,180,84,.06);stroke:#ffb454;stroke-dasharray:6 5}
+.t1{font:600 12.5px Sora,Manrope,sans-serif;fill:#e8ecf6;text-anchor:middle}.t2{font:500 10.5px Manrope,sans-serif;fill:#aab5cc;text-anchor:middle}.t3{font:500 10px ui-monospace,Menlo,monospace;fill:#7fa2ff;text-anchor:middle}
+.lane{font:700 11px Sora,sans-serif;letter-spacing:.12em;fill:#8d99b3}.leg{font:500 11px Manrope,sans-serif;fill:#8d99b3}
+.ar{fill:none;stroke:#7fa2ff;stroke-width:1.6;stroke-dasharray:5 4;animation:dashmv 1.2s linear infinite}.ar.alt{stroke:#ffb454}@keyframes dashmv{to{stroke-dashoffset:-18}}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}.ft td{white-space:nowrap}
+table.wide{min-width:max-content;font-size:12px}table.wide td,table.wide th{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -158,7 +177,7 @@ dl.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0 0;
 <div id="app" class="screen hidden">
   <header class="top">
     <div class="brand"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 9v10c0 9.5-6.2 16-15 18C11.2 35 5 28.5 5 19V9l15-6Z" stroke="#5b8cff" stroke-width="2.4"/><circle cx="20" cy="19" r="4" fill="#5b8cff"/><path d="M20 19 28 11" stroke="#8a6bff" stroke-width="2.4" stroke-linecap="round"/></svg><b>Sentinel</b></div>
-    <nav class="nav" id="nav" aria-label="Pages"><a href="#analyze" data-p="analyze">Analyzer</a><a href="#how" data-p="how">How it works</a><a href="#stack" data-p="stack">Tech stack</a><a href="#team" data-p="team">Team</a></nav>
+    <nav class="nav" id="nav" aria-label="Pages"><a href="#analyze" data-p="analyze">Analyzer</a><a href="#dash" data-p="dash">Dashboard</a><a href="#live" data-p="live">Live</a><a href="#hist" data-p="hist">History</a><a href="#data" data-p="data">Dataset</a><a href="#xai" data-p="xai">Explainable AI</a><a href="#arch" data-p="arch">Architecture</a><a href="#how" data-p="how">How it works</a><a href="#stack" data-p="stack">Tech stack</a><a href="#team" data-p="team">Team</a></nav>
     <div class="user"><span class="av" id="av">A</span><span id="who"></span><button class="btn" id="out" style="padding:7px 12px">Sign out</button></div>
   </header>
   <main id="p-analyze" class="page">
@@ -167,7 +186,7 @@ dl.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0 0;
       <label class="drop" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
         <div id="fname"><b>Drop a CSV here</b> or click to browse</div><input type="file" id="file" accept=".csv,.txt"></label>
       <textarea id="text" spellcheck="false" aria-label="Paste rows" placeholder="...or paste rows: 41 comma-separated values each"></textarea>
-      <p class="sub" style="margin:14px 0 0">Or load an example</p><div class="chips" id="samples"><span class="sub">loading...</span></div>
+      <p class="sub" style="margin:14px 0 0">Or load an example</p><div class="chips" id="samples"><span class="sub">loading...</span></div><div class="chips"><button class="chip" id="s500" type="button"><i></i>Analyze a 500-row sample file</button></div>
       <div class="actions"><button class="btn primary" id="go">Analyze traffic</button><button class="btn" id="clear">Clear</button></div>
       <div class="progress" id="prog"></div>
       <p class="sub" style="margin:14px 0 0">Format: NSL-KDD / KDD'99 (41 features per row, trailing label ignored). Max 20,000 rows, 10 MB.</p>
@@ -177,7 +196,7 @@ dl.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0 0;
         <div class="statusrow"><h2>Scan results</h2><span class="pill ok" id="pill">All clear</span></div>
         <div class="stats"><div class="stat"><small>Rows checked</small><b id="s-total">0</b></div><div class="stat"><small>Normal</small><b id="s-normal" style="color:var(--ok)">0</b></div><div class="stat"><small>Attacks</small><b id="s-att" style="color:var(--bad)">0</b></div></div>
         <div class="viz"><div class="donut"><svg width="160" height="160" viewBox="0 0 160 160" id="ring"></svg><div class="mid"><b id="ringpct">0%</b><small>flagged</small></div></div><div class="legend" id="legend"></div></div>
-        <h2 style="margin-top:18px" id="tt">Most suspicious rows</h2><p class="sub" id="ts">Click a row to see why it was flagged.</p>
+        <h2 style="margin-top:6px">Traffic profile: bytes and connections</h2><div id="traffic"></div><h2 style="margin-top:18px" id="tt">Most suspicious rows</h2><p class="sub" id="ts">Click a row to see why it was flagged.</p>
         <div class="tw"><table><thead><tr><th>Row</th><th>Verdict</th><th>Attack chance</th></tr></thead><tbody id="rows"></tbody></table></div>
       </section>
       <section class="panel hidden" id="why"><h2>Why this verdict?</h2><p class="sub" id="why-sum"></p><div class="reason" id="why-text"></div><div id="why-bars"></div>
@@ -257,6 +276,56 @@ dl.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0 0;
     <section class="panel"><h2>Developers</h2><div class="grid2" id="team"></div></section>
   </div>
 
+
+  <div id="p-dash" class="page wrap hidden">
+    <section class="panel hero"><div class="eyebrow">Network traffic</div><h1>Traffic <em>dashboard</em></h1><p class="lead">Everything you have analyzed in this browser, plus the full NSL-KDD attack landscape. Your history is stored in this browser only.</p></section>
+    <section class="panel"><div class="kpis" id="d-kpis"></div></section>
+    <div class="grid2w"><section class="panel"><h2>Attack activity over time</h2><p class="sub">Attack share of each analysis you ran, oldest to newest.</p><div id="d-line"></div></section>
+      <section class="panel"><h2>What was detected</h2><p class="sub">All analyses combined.</p><div id="d-cat"></div></section></div>
+    <div class="grid2w"><section class="panel"><h2>Bytes by traffic class</h2><div id="d-bytes"></div></section>
+      <section class="panel"><h2>Imported files: bytes vs connections</h2><p class="sub">Blue = bytes, violet = connections. Last 8 files.</p><div id="d-files"></div></section></div>
+    <section class="panel"><h2>Threat activity forecast</h2><p class="sub">Based on the attack share of your past analyses.</p><div id="d-fc"></div></section>
+    <section class="panel"><h2>All attacks in the NSL-KDD dataset</h2><p class="sub">Every attack name the model learned from, with how often it appears.</p><div id="d-all"></div></section>
+  </div>
+  <div id="p-live" class="page wrap hidden">
+    <section class="panel hero"><div class="eyebrow">Live connections</div><h1>Live <em>traffic feed</em></h1><p class="lead">A simulated feed: random held-out NSL-KDD records are replayed through the model in real time. It is not capturing your actual network. Click any row to explain it.</p></section>
+    <section class="panel"><div class="statusrow"><h2>Connections</h2><div class="tools"><select id="l-speed" aria-label="Speed"><option value="3000">Slow</option><option value="1500" selected>Normal</option><option value="600">Fast</option></select><button class="btn primary" id="l-toggle" type="button">Start</button></div></div>
+      <div class="kpis" id="l-stats"></div><div id="l-spark" style="margin:10px 0"></div>
+      <div class="tw"><table><thead><tr><th>Time</th><th>Protocol</th><th>Service</th><th>Bytes sent / received</th><th>Verdict</th><th>Attack chance</th><th>Actual</th></tr></thead><tbody id="l-rows"></tbody></table></div>
+      <p class="sub" id="l-empty" style="margin:10px 0 0">Press Start to begin the feed. “Actual” is the true label from the dataset, so you can see when the model is right.</p></section>
+    <section class="panel"><h2>Live threat forecast</h2><p class="sub">Projected from the smoothed attack share of the live feed.</p><div id="l-fc"></div></section>
+  </div>
+  <div id="p-hist" class="page wrap hidden">
+    <section class="panel hero"><div class="eyebrow">Past activity</div><h1>Attack <em>history</em></h1><p class="lead">Your past analyses and the attacks flagged on the live feed. Stored in this browser only, so clearing browser data removes it.</p></section>
+    <section class="panel"><div class="statusrow"><h2>Analyses</h2><button class="btn" id="h-clear" type="button">Clear analyses</button></div>
+      <div class="tw"><table><thead><tr><th>When</th><th>Source</th><th>Connections</th><th>Attacks</th><th>Rate</th><th>Bytes</th><th>Main attack</th></tr></thead><tbody id="h-rows"></tbody></table></div></section>
+    <section class="panel"><div class="statusrow"><h2>Attack events from the live feed</h2><button class="btn" id="e-clear" type="button">Clear events</button></div>
+      <div class="tw"><table><thead><tr><th>When</th><th>Type</th><th>Protocol</th><th>Service</th><th>Bytes</th><th>Attack chance</th></tr></thead><tbody id="e-rows"></tbody></table></div></section>
+  </div>
+  <div id="p-data" class="page wrap hidden">
+    <section class="panel hero"><div class="eyebrow">KDD dataset</div><h1>NSL-KDD <em>dataset</em></h1><p class="lead">The data this model was trained on: a cleaned version of the 1999 KDD Cup intrusion data (KDDTrain+). Each row is one network connection described by 41 features.</p></section>
+    <section class="panel"><div class="kpis" id="k-kpis"></div><div class="tools" style="margin-top:14px"><a class="btn" href="/api/sample_csv?n=200&amp;download=1" download>Download a 200-row sample CSV</a><span class="sub" style="margin:0">Use it on the Analyzer page to test an upload.</span></div></section>
+    <div class="grid2w"><section class="panel"><h2>Class distribution</h2><div id="k-classes"></div></section><section class="panel"><h2>Protocols</h2><div id="k-proto"></div></section></div>
+    <section class="panel"><h2>All attack names</h2><div id="k-attacks"></div></section>
+    <div class="grid2w"><section class="panel"><h2>Average bytes per connection</h2><div id="k-bytes"></div></section><section class="panel"><h2>Most common services</h2><div id="k-svc"></div></section></div>
+    <section class="panel"><h2>The 41 features</h2><p class="sub">“Used” marks the 15 features the MVO search kept for the model.</p><input type="text" id="f-q" placeholder="Filter features…" aria-label="Filter features" style="margin-bottom:10px"><div class="tw"><table class="ft"><thead><tr><th>#</th><th>Feature</th><th>Type</th><th>Group</th><th>Meaning</th><th>Used</th></tr></thead><tbody id="k-feat"></tbody></table></div></section>
+    <section class="panel"><h2>Preview of 12 records</h2><div class="tw"><table class="wide"><thead id="k-ph"></thead><tbody id="k-pb"></tbody></table></div></section>
+  </div>
+  <div id="p-xai" class="page wrap hidden">
+    <section class="panel hero"><div class="eyebrow">Explainable AI</div><h1>Why was it <em>flagged</em>?</h1><p class="lead">SHAP-style occlusion plus plain English. The left column shows how the model reached its score; the right column explains the verdict in words and what to do about it.</p></section>
+    <section class="panel"><h2>Pick a connection to explain</h2><div class="chips" id="x-samples"><span class="sub">loading…</span></div>
+      <textarea id="x-text" spellcheck="false" aria-label="Row to explain" placeholder="or paste one row of 41 comma-separated values. Tip: click any row on the Live page to explain it here."></textarea>
+      <div class="actions"><button class="btn primary" id="x-go" type="button">Explain this connection</button></div></section>
+    <div class="xai2 hidden" id="x-out"><section class="panel"><h2>Model explanation</h2><p class="sub">How the model decided (SHAP-style occlusion)</p><div id="x-model"></div></section>
+      <section class="panel"><h2>Attack explanation</h2><p class="sub">The verdict in plain English</p><div id="x-attack"></div></section></div>
+    <section class="panel"><h2>What the model relies on overall</h2><p class="sub">Feature importance across all training data.</p><div id="x-global"></div></section>
+  </div>
+  <div id="p-arch" class="page wrap hidden">
+    <section class="panel hero"><div class="eyebrow">System design</div><h1>Final <em>architecture</em></h1><p class="lead">Every implemented component mapped to where it lives in the system. The top lane builds the model, the middle lane uses it, and the bottom lane publishes it.</p></section>
+    <section class="panel"><h2>Architecture diagram</h2><div class="tw"><svg class="arch" viewBox="0 0 1100 610" role="img" aria-label="System architecture diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7fa2ff"/></marker></defs><text x="10" y="26" class="lane">TRAINING PIPELINE · offline · train.py + make_assets.py</text><text x="10" y="276" class="lane">SERVING PIPELINE · online · app.py</text><text x="10" y="506" class="lane">DEPLOYMENT</text><g class="nd"><rect x="10" y="40" width="164" height="80" rx="12"/><text x="92.0" y="64" class="t1">KDDTrain+ dataset</text><text x="92.0" y="83" class="t2">125,973 rows · 41 features</text><text x="92.0" y="102" class="t3">data/KDDTrain_.txt</text></g><g class="nd"><rect x="192" y="40" width="164" height="80" rx="12"/><text x="274.0" y="64" class="t1">Preprocessing</text><text x="274.0" y="83" class="t2">mean norm. + one-hot</text><text x="274.0" y="102" class="t3">ids_core.Preprocessor</text></g><g class="nd"><rect x="374" y="40" width="164" height="80" rx="12"/><text x="456.0" y="64" class="t1">Feature selection</text><text x="456.0" y="83" class="t2">MVO keeps 15 of 41</text><text x="456.0" y="102" class="t3">train.py</text></g><g class="nd"><rect x="556" y="40" width="164" height="80" rx="12"/><text x="638.0" y="64" class="t1">Model training</text><text x="638.0" y="83" class="t2">Random Forest, 60 trees</text><text x="638.0" y="102" class="t3">train.py</text></g><g class="nd"><rect x="738" y="40" width="164" height="80" rx="12"/><text x="820.0" y="64" class="t1">Evaluation</text><text x="820.0" y="83" class="t2">20% hold-out, F1, MCC</text><text x="820.0" y="102" class="t3">model/metrics.json</text></g><g class="nd"><rect x="920" y="40" width="164" height="80" rx="12"/><text x="1002.0" y="64" class="t1">Saved model</text><text x="1002.0" y="83" class="t2">pipeline + features</text><text x="1002.0" y="102" class="t3">model/ids_model.joblib</text></g><g class="nd"><rect x="10" y="290" width="164" height="80" rx="12"/><text x="92.0" y="314" class="t1">Input sources</text><text x="92.0" y="333" class="t2">CSV · pasted row · live</text><text x="92.0" y="352" class="t3">frontend/index.html</text></g><g class="nd"><rect x="192" y="290" width="164" height="80" rx="12"/><text x="274.0" y="314" class="t1">Flask API</text><text x="274.0" y="333" class="t2">validates the 41 fields</text><text x="274.0" y="352" class="t3">app.py · parse_records</text></g><g class="nd"><rect x="374" y="290" width="164" height="80" rx="12"/><text x="456.0" y="314" class="t1">Preprocess + select</text><text x="456.0" y="333" class="t2">normalize, 15 features</text><text x="456.0" y="352" class="t3">ids_core.IDSModel</text></g><g class="nd"><rect x="556" y="290" width="164" height="80" rx="12"/><text x="638.0" y="314" class="t1">Classifier</text><text x="638.0" y="333" class="t2">Random Forest, 5 classes</text><text x="638.0" y="352" class="t3">ids_model.joblib</text></g><g class="nd"><rect x="738" y="290" width="164" height="80" rx="12"/><text x="820.0" y="314" class="t1">Explainer</text><text x="820.0" y="333" class="t2">occlusion + plain English</text><text x="820.0" y="352" class="t3">IDSModel.explain</text></g><g class="nd"><rect x="920" y="290" width="164" height="80" rx="12"/><text x="1002.0" y="314" class="t1">Frontend views</text><text x="1002.0" y="333" class="t2">Analyzer, XAI, Dashboard…</text><text x="1002.0" y="352" class="t3">frontend/index.html</text></g><g class="nd"><rect x="10" y="520" width="164" height="72" rx="12"/><text x="92.0" y="544" class="t1">GitHub repo</text><text x="92.0" y="563" class="t2">your code, git push</text><text x="92.0" y="582" class="t3">ids-project/</text></g><g class="nd"><rect x="192" y="520" width="164" height="72" rx="12"/><text x="274.0" y="544" class="t1">Render build</text><text x="274.0" y="563" class="t2">installs the libraries</text><text x="274.0" y="582" class="t3">requirements.txt</text></g><g class="nd"><rect x="374" y="520" width="164" height="72" rx="12"/><text x="456.0" y="544" class="t1">gunicorn + Flask</text><text x="456.0" y="563" class="t2">serves the API and page</text><text x="456.0" y="582" class="t3">render.yaml</text></g><g class="nd"><rect x="556" y="520" width="164" height="72" rx="12"/><text x="638.0" y="544" class="t1">Public HTTPS URL</text><text x="638.0" y="563" class="t2">what users open</text><text x="638.0" y="582" class="t3">onrender.com</text></g><path class="ar" d="M174,80 H192" marker-end="url(#ah)"/><path class="ar" d="M174,330 H192" marker-end="url(#ah)"/><path class="ar" d="M356,80 H374" marker-end="url(#ah)"/><path class="ar" d="M356,330 H374" marker-end="url(#ah)"/><path class="ar" d="M538,80 H556" marker-end="url(#ah)"/><path class="ar" d="M538,330 H556" marker-end="url(#ah)"/><path class="ar" d="M720,80 H738" marker-end="url(#ah)"/><path class="ar" d="M720,330 H738" marker-end="url(#ah)"/><path class="ar" d="M902,80 H920" marker-end="url(#ah)"/><path class="ar" d="M902,330 H920" marker-end="url(#ah)"/><path class="ar" d="M174,556 H192" marker-end="url(#ah)"/><path class="ar" d="M356,556 H374" marker-end="url(#ah)"/><path class="ar" d="M538,556 H556" marker-end="url(#ah)"/><g class="nd dash"><rect x="374" y="146" width="346" height="72" rx="12"/><text x="547.0" y="170" class="t1">Paper only (not deployed)</text><text x="547.0" y="189" class="t2">CNN-BiGRU-Attention + Antlion tuning</text><text x="547.0" y="208" class="t3">train_deep_colab.py · ALO not built</text></g><path class="ar alt" d="M638,146 V122" marker-end="url(#ah)"/><path class="ar" d="M1002,120 V236 H638 V290" marker-end="url(#ah)"/><text x="820" y="230" class="t2">loaded at start-up</text><g class="nd"><rect x="374" y="410" width="164" height="64" rx="12"/><text x="456.0" y="434" class="t1">Live simulator</text><text x="456.0" y="453" class="t2">/api/live · 3,000 held-out rows</text><text x="456.0" y="472" class="t3">model/pool.csv</text></g><g class="nd"><rect x="738" y="410" width="164" height="64" rx="12"/><text x="820.0" y="434" class="t1">History + Dashboard</text><text x="820.0" y="453" class="t2">stored in your browser</text><text x="820.0" y="472" class="t3">localStorage</text></g><g class="nd"><rect x="920" y="410" width="164" height="64" rx="12"/><text x="1002.0" y="434" class="t1">Threat forecast</text><text x="1002.0" y="453" class="t2">Holt trend, client-side</text><text x="1002.0" y="472" class="t3">frontend JS</text></g><path class="ar" d="M456,410 V372" marker-end="url(#ah)"/><path class="ar" d="M1002,372 V408" marker-end="url(#ah)"/><path class="ar" d="M980,372 L848,408" marker-end="url(#ah)"/><path class="ar" d="M742 556 H776"/><text x="784" y="560" class="leg">solid = built and running</text><path class="ar alt" d="M742 578 H776"/><text x="784" y="582" class="leg">dashed = in the paper, not deployed</text></svg></div></section>
+    <section class="panel"><h2>Component map</h2><p class="sub">Each box in the diagram, the file that implements it, and whether it is really running.</p><div class="tw"><table class="cmp"><thead><tr><th>Component</th><th>What it does</th><th>Implemented by</th><th>Status</th></tr></thead><tbody><tr><td>Mean normalization</td><td>Scales every number to a common range</td><td class="mono">ids_core.Preprocessor</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>One-hot encoding</td><td>Turns protocol / service / flag text into numbers</td><td class="mono">ids_core.Preprocessor</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>MVO feature selection</td><td>Keeps the best 15 of 41 features</td><td class="mono">train.py</td><td><span class="tag" style="--c:var(--ok)">Running (offline)</span></td></tr><tr><td>Random Forest classifier</td><td>Scores normal, DoS, Probe, R2L, U2R</td><td class="mono">model/ids_model.joblib</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>CNN-BiGRU-Attention</td><td>The paper's deep classifier</td><td class="mono">train_deep_colab.py</td><td><span class="tag" style="--c:var(--warn)">Optional, untested</span></td></tr><tr><td>Antlion tuning (ALO)</td><td>Automatic hyperparameter search</td><td class="mono">none</td><td><span class="tag" style="--c:var(--bad)">Not implemented</span></td></tr><tr><td>Occlusion explainer</td><td>SHAP-style feature effects per decision</td><td class="mono">IDSModel.explain · /api/explain</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>Plain-English layer</td><td>Turns feature effects into sentences and advice</td><td class="mono">frontend (FEAT, INFO)</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>Input validation</td><td>Safe parsing, row and size limits</td><td class="mono">parse_records · app.py</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>Live simulator</td><td>Replays held-out records through the model</td><td class="mono">/api/live · pool.csv</td><td><span class="tag" style="--c:var(--warn)">Running (simulated)</span></td></tr><tr><td>History + Dashboard</td><td>Past analyses, attack events, bytes</td><td class="mono">browser localStorage</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>Threat forecast</td><td>Projects the attack-share trend forward</td><td class="mono">Holt smoothing (JS)</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr><tr><td>Deployment</td><td>Hosts API and pages publicly</td><td class="mono">GitHub + Render + gunicorn</td><td><span class="tag" style="--c:var(--ok)">Running</span></td></tr></tbody></table></div></section>
+  </div>
+
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name"><div class="mcard" id="mcard"></div></div>
 </div>
 <div id="toast" role="status"></div>
@@ -273,8 +342,179 @@ function count(e, to) { if (reduce) { e.textContent = to.toLocaleString(); retur
 async function api(path, opts) { const r = await fetch(path, opts); let d = {}; try { d = await r.json(); } catch (_) {} if (!r.ok) throw new Error(d.error || "Request failed (" + r.status + ")"); return d; }
 const raf2 = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
 
+/* ===== v3: charts, history, live feed, dashboard, dataset, XAI ===== */
+const SVGNS = "http://www.w3.org/2000/svg";
+const S = (t, a = {}, ...k) => { const e = document.createElementNS(SVGNS, t); for (const x in a) e.setAttribute(x, a[x]); k.forEach(c => e.append(c)); return e; };
+const fmtB = n => n < 1e3 ? Math.round(n) + " B" : n < 1e6 ? (n / 1e3).toFixed(1) + " KB" : n < 1e9 ? (n / 1e6).toFixed(1) + " MB" : (n / 1e9).toFixed(2) + " GB";
+const CLS = ["normal", "DoS", "Probe", "R2L", "U2R"], HK = "sentinel_hist_v1", EK = "sentinel_evt_v1", mem = {};
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return k in mem ? mem[k] : d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { mem[k] = v; } } };
+const kpis = (box, items) => box.replaceChildren(...items.map(([k, v]) => el("div", { className: "kpi" }, el("b", { textContent: v }), el("small", { textContent: k }))));
+const note = (box, msg, btn) => box.replaceChildren(el("p", { className: "sub", textContent: msg }), ...(btn ? [btn] : []));
+let DS = null; const getDS = async () => DS || (DS = await api("/api/dataset"));
+let xaiRec = null;
+
+function hbars(box, items, fmt = v => v.toLocaleString()) {
+  box.replaceChildren(); const mx = Math.max(1e-9, ...items.map(i => i.v));
+  items.forEach(i => { const f = el("span"); box.append(el("div", { className: "hb", style: "--c:" + (i.c || "#5b8cff") }, el("span", { textContent: i.l, title: i.l }), el("div", { className: "t" }, f), el("em", { textContent: fmt(i.v) }))); raf2(() => f.style.width = (i.v / mx * 100) + "%"); });
+}
+function dualbars(box, rows, msg) {
+  box.replaceChildren(); const mx = Math.max(1, ...rows.map(r => r.a + r.b));
+  rows.forEach(r => { const a = el("span"), b = el("span"); a.style.background = "var(--accent)"; b.style.background = "var(--accent2)";
+    box.append(el("div", { className: "hb", style: "--c:" + r.c }, el("span", { textContent: r.l, title: r.l }), el("div", { className: "t dual" }, a, b), el("em", { textContent: fmtB(r.a + r.b) })));
+    raf2(() => { a.style.width = r.a / mx * 100 + "%"; b.style.width = r.b / mx * 100 + "%"; }); });
+  box.append(el("p", { className: "sub", textContent: msg || "Blue = bytes sent to the target (src_bytes), violet = bytes returned (dst_bytes)." }));
+}
+function lineChart(box, vals, proj = []) {
+  box.replaceChildren(); const W = 560, H = 210, L = 38, R = 12, T = 12, B = 24, n = vals.length + proj.length;
+  const x = i => L + (n < 2 ? (W - L - R) / 2 : (W - L - R) * i / (n - 1)), y = v => T + (H - T - B) * (1 - v);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;height:auto", role: "img", "aria-label": "Attack share chart" });
+  [0, .25, .5, .75, 1].forEach(g => { svg.append(S("line", { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: "rgba(255,255,255,.08)" })); const t = S("text", { x: L - 6, y: y(g) + 4, "text-anchor": "end", "font-size": 10, fill: "#8d99b3" }); t.textContent = g * 100 + "%"; svg.append(t); });
+  const P = vals.map((v, i) => [x(i), y(v)]), path = pts => "M" + pts.map(p => p.join(",")).join(" L");
+  if (P.length > 1) svg.append(S("path", { d: path(P) + ` L${P[P.length - 1][0]},${y(0)} L${P[0][0]},${y(0)} Z`, fill: "rgba(91,140,255,.14)" }));
+  svg.append(S("path", { d: path(P), fill: "none", stroke: "#5b8cff", "stroke-width": 2.5, "stroke-linejoin": "round" }));
+  if (proj.length && P.length) { const Q = [P[P.length - 1], ...proj.map((v, i) => [x(vals.length + i), y(v)])]; svg.append(S("path", { d: path(Q), fill: "none", stroke: "#ffb454", "stroke-width": 2.5, "stroke-dasharray": "6 5" }));
+    Q.slice(1).forEach((p, i) => { const c = S("circle", { cx: p[0], cy: p[1], r: 3.5, fill: "#ffb454" }), tt = S("title"); tt.textContent = "Projected: " + (proj[i] * 100).toFixed(0) + "%"; c.append(tt); svg.append(c); }); }
+  P.forEach((p, i) => { const c = S("circle", { cx: p[0], cy: p[1], r: 3.5, fill: "#5b8cff" }), tt = S("title"); tt.textContent = (vals[i] * 100).toFixed(1) + "%"; c.append(tt); svg.append(c); });
+  box.append(svg);
+}
+function holt(y, h = 5, a = .5, b = .3) { if (y.length < 3) return null; let l = y[0], t = y[1] - y[0]; for (let i = 1; i < y.length; i++) { const pl = l; l = a * y[i] + (1 - a) * (l + t); t = b * (l - pl) + (1 - b) * t; } return Array.from({ length: h }, (_, k) => Math.min(1, Math.max(0, l + (k + 1) * t))); }
+const LEVELS = [[.2, "Low", "var(--ok)"], [.4, "Elevated", "var(--warn)"], [.6, "High", "#ff8a5c"], [1.01, "Critical", "var(--bad)"]];
+function renderForecast(box, series, unit) {
+  const f = holt(series); box.replaceChildren();
+  if (!f) { box.append(el("p", { className: "sub", textContent: "Needs at least 3 data points to project a trend (so far: " + series.length + ")." })); return; }
+  const avg = f.reduce((a, b) => a + b, 0) / f.length, L = LEVELS.find(x => avg < x[0]), last = series[series.length - 1], end = f[f.length - 1];
+  const dir = end > last + .03 ? "Rising" : end < last - .03 ? "Falling" : "Steady", ch = el("div");
+  box.append(el("div", { className: "gauge" }, el("div", {}, el("small", { textContent: "Projected threat level" }), el("b", { textContent: L[1], style: "color:" + L[2] })), el("div", {}, el("small", { textContent: "Expected attack share, next 5 " + unit }), el("b", { textContent: pct(avg, 0) })), el("div", {}, el("small", { textContent: "Trend" }), el("b", { textContent: dir }))), ch,
+    el("p", { className: "sub", textContent: "A simple trend projection (Holt exponential smoothing) of the attack share so far. It shows where activity is heading in this data, not where real attackers will strike. Levels: under 20% Low, 20-40% Elevated, 40-60% High, above 60% Critical." }));
+  lineChart(ch, series.slice(-30), f);
+}
+
+/* ----- traffic profile (Analyzer) + history ----- */
+function renderTraffic(d) {
+  const t = d.traffic, box = $("traffic"); box.replaceChildren();
+  const bar = el("div", { style: "margin-top:12px" }); kpis(box, [["Connections", d.total.toLocaleString()], ["Bytes sent", fmtB(t.src_bytes)], ["Bytes received", fmtB(t.dst_bytes)], ["Avg bytes per connection", fmtB(t.avg_bytes)], ["Avg connections per 2 s window", t.avg_window.toFixed(1)]]);
+  box.firstChild.className = "kpis"; box.append(bar);
+  dualbars(bar, CLS.filter(c => t.by_class[c] && t.by_class[c].rows).map(c => ({ l: c + " (" + t.by_class[c].rows.toLocaleString() + " conn.)", a: t.by_class[c].src_bytes, b: t.by_class[c].dst_bytes, c: col(c) })));
+  box.append(el("p", { className: "sub", textContent: "Bytes are exact (src_bytes + dst_bytes). NSL-KDD stores one row per connection, not per packet, so connections and the per-window connection count stand in for packets." }));
+}
+function saveAnalysis(d, name) {
+  const top = Object.entries(d.counts).filter(([k, v]) => k !== "normal" && v > 0).sort((a, b) => b[1] - a[1])[0], h = store.get(HK, []);
+  h.push({ t: Date.now(), name, total: d.total, attacks: d.attacks, counts: d.counts, src: d.traffic.src_bytes, dst: d.traffic.dst_bytes, bc: d.traffic.by_class, top: top ? top[0] : "none" });
+  store.set(HK, h.slice(-100));
+}
+let sampleNo = 0;
+$("s500").onclick = async () => { try { const r = await fetch("/api/sample_csv?n=500&shuffle=1"); if (!r.ok) throw new Error("Could not load the sample file."); setFile(new File([await r.text()], "nsl-kdd-sample-" + (++sampleNo) + ".csv", { type: "text/csv" })); $("text").value = ""; $("go").click(); } catch (e) { toast(e.message); } };
+
+/* ----- dashboard ----- */
+function renderDash() {
+  const h = store.get(HK, []), ev = store.get(EK, []), tot = h.reduce((a, x) => a + x.total, 0), att = h.reduce((a, x) => a + x.attacks, 0);
+  kpis($("d-kpis"), [["Analyses run", h.length], ["Connections analyzed", tot.toLocaleString()], ["Attacks found", att.toLocaleString() + (tot ? " (" + pct(att / tot, 1) + ")" : "")], ["Bytes analyzed", fmtB(h.reduce((a, x) => a + x.src + x.dst, 0))], ["Live attack events", ev.length]]);
+  if (!h.length) { ["d-line", "d-cat", "d-bytes", "d-files"].forEach(id => note($(id), "Nothing here yet. Analyze a file and it will show up.", el("button", { className: "btn primary", type: "button", textContent: "Analyze a sample file", onclick: () => { location.hash = "#analyze"; setTimeout(() => $("s500").click(), 80); } }))); }
+  else {
+    lineChart($("d-line"), h.map(x => x.attacks / x.total));
+    const cs = {}, bc = {}; h.forEach(x => { for (const k in x.counts) cs[k] = (cs[k] || 0) + x.counts[k]; for (const k in x.bc) { bc[k] = bc[k] || { a: 0, b: 0 }; bc[k].a += x.bc[k].src_bytes; bc[k].b += x.bc[k].dst_bytes; } });
+    hbars($("d-cat"), CLS.filter(c => cs[c]).map(c => ({ l: c, v: cs[c], c: col(c) })));
+    dualbars($("d-bytes"), CLS.filter(c => bc[c]).map(c => ({ l: c, a: bc[c].a, b: bc[c].b, c: col(c) })));
+    const fb = $("d-files"), last = h.slice(-8).reverse(), mb = Math.max(1, ...last.map(x => x.src + x.dst)), mr = Math.max(1, ...last.map(x => x.total)); fb.replaceChildren();
+    last.forEach(x => { const a = el("span"), b = el("span"); a.style.background = "var(--accent)"; b.style.background = "var(--accent2)";
+      fb.append(el("div", { className: "fl" }, el("b", { textContent: x.name, title: x.name }), el("div", { className: "hb2" }, el("div", { className: "t" }, a), el("small", { textContent: fmtB(x.src + x.dst) })), el("div", { className: "hb2" }, el("div", { className: "t" }, b), el("small", { textContent: x.total.toLocaleString() + " conn." }))));
+      raf2(() => { a.style.width = (x.src + x.dst) / mb * 100 + "%"; b.style.width = x.total / mr * 100 + "%"; }); });
+  }
+  renderForecast($("d-fc"), h.map(x => x.attacks / x.total), "analyses");
+  getDS().then(ds => hbars($("d-all"), ds.attack_names.map(a => ({ l: a.name + " (" + a.category + ")", v: a.count, c: col(a.category) })))).catch(e => note($("d-all"), e.message));
+}
+
+/* ----- history ----- */
+const fmtT = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const tagEl = k => el("span", { className: "tag", style: "--c:" + col(k), textContent: k });
+function renderHist() {
+  const h = store.get(HK, []).slice().reverse(), ev = store.get(EK, []).slice().reverse(), hb = $("h-rows"), eb = $("e-rows"); hb.replaceChildren(); eb.replaceChildren();
+  const plain = { style: "cursor:default" };
+  if (!h.length) hb.append(el("tr", plain, el("td", { colSpan: 7, textContent: "No analyses yet." })));
+  h.forEach(x => hb.append(el("tr", plain, ...[fmtT(x.t), x.name, x.total.toLocaleString(), x.attacks.toLocaleString(), pct(x.attacks / x.total, 1), fmtB(x.src + x.dst)].map(v => el("td", { textContent: v })), el("td", {}, x.top === "none" ? "none" : tagEl(x.top)))));
+  if (!ev.length) eb.append(el("tr", plain, el("td", { colSpan: 6, textContent: "No live attack events yet. Start the Live feed." })));
+  ev.slice(0, 100).forEach(x => eb.append(el("tr", plain, el("td", { textContent: fmtT(x.t) }), el("td", {}, tagEl(x.label)), ...[x.proto, x.svc, fmtB(x.b), pct(x.p)].map(v => el("td", { textContent: v })))));
+}
+function confirmBtn(id, key) { const b = $(id); b.onclick = () => { if (b.dataset.arm) { store.set(key, []); b.textContent = b.dataset.t; delete b.dataset.arm; renderHist(); } else { b.dataset.t = b.textContent; b.dataset.arm = 1; b.textContent = "Click again to confirm"; setTimeout(() => { if (b.dataset.arm) { b.textContent = b.dataset.t; delete b.dataset.arm; } }, 3000); } }; }
+
+/* ----- live feed ----- */
+const live = { on: false, timer: null, busy: false, seen: 0, att: 0, ok: 0, series: [] };
+function stopLive() { live.on = false; clearTimeout(live.timer); const b = $("l-toggle"); if (b) b.textContent = live.seen ? "Resume" : "Start"; }
+async function tick() {
+  if (!live.on || live.busy) return; live.busy = true;
+  try {
+    const d = await api("/api/live?n=4"), now = Date.now(), tb = $("l-rows"), evs = store.get(EK, []); let a = 0; $("l-empty").classList.add("hidden");
+    d.rows.forEach(r => { live.seen++; const isA = r.label !== "normal"; if (isA) { a++; live.att++; evs.push({ t: now, label: r.label, p: r.attack_probability, svc: r.service, proto: r.proto, b: r.src_bytes + r.dst_bytes }); }
+      if (isA === (r.truth !== "normal")) live.ok++;
+      const tr = el("tr", { className: "fresh" + (isA ? " atk" : ""), title: "Click to explain this connection" }, el("td", { textContent: new Date(now).toLocaleTimeString() }), el("td", { textContent: r.proto }), el("td", { textContent: r.service }), el("td", { textContent: fmtB(r.src_bytes) + " / " + fmtB(r.dst_bytes) }), el("td", {}, tagEl(r.label)), el("td", { textContent: pct(r.attack_probability) }), el("td", {}, tagEl(r.truth)));
+      tr.onclick = () => { xaiRec = r.record; location.hash = "#xai"; }; tb.prepend(tr); });
+    while (tb.children.length > 14) tb.lastChild.remove();
+    live.series.push(a / d.rows.length); if (live.series.length > 200) live.series.shift(); store.set(EK, evs.slice(-300));
+    const sm = live.series.map((_, i, s) => { const w = s.slice(Math.max(0, i - 4), i + 1); return w.reduce((x, y) => x + y, 0) / w.length; });
+    kpis($("l-stats"), [["Connections seen", live.seen.toLocaleString()], ["Flagged as attack", live.att.toLocaleString()], ["Flagged normal", (live.seen - live.att).toLocaleString()], ["Agreement with actual labels", pct(live.ok / live.seen, 1)]]);
+    lineChart($("l-spark"), sm.slice(-40)); renderForecast($("l-fc"), sm, "ticks");
+  } catch (e) { stopLive(); toast(e.message); } finally { live.busy = false; if (live.on) live.timer = setTimeout(tick, +$("l-speed").value); }
+}
+$("l-toggle").onclick = () => { if (live.on) stopLive(); else { live.on = true; $("l-toggle").textContent = "Pause"; tick(); } };
+
+/* ----- dataset page ----- */
+async function renderData() {
+  const pg = $("p-data"); if (pg.dataset.ok) return;
+  try {
+    const ds = await getDS();
+    kpis($("k-kpis"), [["Connection records", ds.rows.toLocaleString()], ["Features per record", ds.n_features], ["Classes", Object.keys(ds.classes).length], ["Attack names", ds.attack_names.length], ["Attack share", pct(1 - ds.classes.normal / ds.rows, 1)]]);
+    hbars($("k-classes"), CLS.filter(c => ds.classes[c]).map(c => ({ l: c, v: ds.classes[c], c: col(c) })));
+    hbars($("k-proto"), Object.entries(ds.protocols).map(([k, v]) => ({ l: k, v, c: "#5b8cff" })));
+    hbars($("k-attacks"), ds.attack_names.map(a => ({ l: a.name + " (" + a.category + ")", v: a.count, c: col(a.category) })));
+    dualbars($("k-bytes"), CLS.filter(c => ds.bytes_by_class[c]).map(c => ({ l: c, a: ds.bytes_by_class[c].avg_src, b: ds.bytes_by_class[c].avg_dst, c: col(c) })), "Average per connection. Blue = bytes sent, violet = bytes returned.");
+    hbars($("k-svc"), Object.entries(ds.services).map(([k, v]) => ({ l: k, v, c: "#8a6bff" })));
+    const fb = $("k-feat"); fb.replaceChildren();
+    ds.features.forEach((f, i) => fb.append(el("tr", { style: "cursor:default", "data-q": (f.name + " " + f.group + " " + f.type).toLowerCase() }, ...[i + 1, f.name, f.type, f.group, FEAT[f.name] || "", f.selected ? "Yes" : ""].map((v, j) => el("td", { textContent: v, className: j === 1 ? "mono" : "", style: j === 5 ? "color:var(--ok);font-weight:700" : "" })))));
+    $("f-q").oninput = e => { const q = e.target.value.trim().toLowerCase(); fb.querySelectorAll("tr").forEach(r => r.classList.toggle("hidden", !!q && !r.textContent.toLowerCase().includes(q))); };
+    $("k-ph").replaceChildren(el("tr", {}, ...ds.preview.columns.map(c => el("th", { textContent: c }))));
+    $("k-pb").replaceChildren(...ds.preview.rows.map(r => el("tr", { style: "cursor:default" }, ...r.map(v => el("td", { textContent: v })))));
+    pg.dataset.ok = 1;
+  } catch (e) { toast(e.message); }
+}
+
+/* ----- explainable AI page ----- */
+const INFO = { normal: { signs: "An ordinary mix of services, completed sessions and low error rates.", action: "No action needed. Keep monitoring; unusual spikes will appear on the Dashboard." },
+  DoS: { signs: "Bursts of connections to one service, many half-open or rejected connections, tiny or empty replies.", action: "Rate-limit or block the offending sources, turn on SYN-flood protection and check the service has spare capacity." },
+  Probe: { signs: "Many different services or ports touched in a short time, short connections and many rejections.", action: "Block the scanning source, close unused ports and review firewall rules." },
+  R2L: { signs: "Repeated failed logins, guest logins, or unusual access to services such as FTP or mail.", action: "Enforce strong passwords and multi-factor login, lock accounts after repeated failures and review authentication logs." },
+  U2R: { signs: "Root shells, attempts to switch to root, file creation, or access-control files being touched.", action: "Isolate the host, patch it, restrict privileges and investigate immediately." } };
+function drawFactors(box, factors) {
+  box.replaceChildren(); const max = Math.max(.01, ...factors.map(f => Math.abs(f.effect))), segs = [];
+  factors.forEach(f => { const w = Math.abs(f.effect) / max * 50, right = f.effect >= 0, s = el("div", { className: "seg" }); s.style.left = right ? "50%" : (50 - w) + "%"; s.style.background = right ? "var(--bad)" : "var(--ok)"; segs.push([s, w]);
+    box.append(el("div", { className: "why" }, el("span", { textContent: f.feature, title: FEAT[f.feature] || "" }), el("div", { className: "axis" }, s), el("span", { textContent: (right ? "+" : "") + (f.effect * 100).toFixed(1), style: "color:var(--mute);text-align:right" }))); });
+  raf2(() => segs.forEach(([s, w]) => s.style.width = w + "%"));
+}
+function renderXai(d) {
+  $("x-out").classList.remove("hidden"); const info = INFO[d.label] || INFO.normal, top = Math.max(...Object.values(d.probabilities));
+  const mb = $("x-model"), pr = el("div"), fb = el("div"); mb.replaceChildren(el("h3", { className: "sh", textContent: "1. The model's scores" }), pr, el("h3", { className: "sh", textContent: "2. Which features drove it" }), fb,
+    el("p", { className: "sub", textContent: "Base attack chance " + pct(d.base_attack_probability) + ". Each bar shows how far that chance moves when one feature is swapped for its average value. Right of the line pushes toward attack, left toward normal." }));
+  hbars(pr, CLS.map(c => ({ l: c, v: d.probabilities[c] || 0, c: col(c) })), v => pct(v)); drawFactors(fb, d.factors);
+  const ab = $("x-attack"), rs = el("div", { className: "reason" }); ab.replaceChildren(rs, el("h3", { className: "sh", textContent: "Typical signs of this class" }), el("p", { className: "sub", textContent: info.signs }), el("h3", { className: "sh", textContent: "Recommended response (general guidance)" }), el("p", { className: "sub", textContent: info.action }),
+    el("p", { className: "sub", textContent: "Model confidence in this verdict: " + pct(top) + ". An explanation shows what the model relied on; it is not proof of intent." }));
+  renderReason(d, rs);
+}
+async function runXai() {
+  const lines = $("x-text").value.trim().split(/\r?\n/).filter(l => l.trim()); if (!lines.length) return toast("Pick an example or paste one row first.");
+  const l = /^duration/i.test(lines[0]) && lines[1] ? lines[1] : lines[0], rec = l.split(",").map(v => v.trim()).slice(0, 41);
+  if (rec.length < 41) return toast("A row needs 41 comma-separated values; found " + rec.length + ".");
+  try { renderXai(await api("/api/explain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ record: rec }) })); } catch (e) { toast(e.message); }
+}
+async function renderXaiPage() {
+  const sb = $("x-samples");
+  if (!sb.dataset.ok) { try { const s = await api("/api/samples"); sb.replaceChildren(); Object.entries(s.samples).forEach(([k, rec]) => sb.append(el("button", { className: "chip", type: "button", style: "--c:" + col(k), onclick: () => { $("x-text").value = rec.join(","); runXai(); } }, el("i"), k === "normal" ? "Normal traffic" : k + " attack"))); sb.dataset.ok = 1; } catch (_) { sb.textContent = "Could not load examples."; } }
+  if (xaiRec) { $("x-text").value = xaiRec.join(","); xaiRec = null; runXai(); }
+  const g = $("x-global"); if (!g.dataset.ok) { try { const m = await api("/api/model"); hbars(g, m.top_encoded_features.map(f => ({ l: f.name, v: f.importance, c: "#8a6bff" })), v => (v * 100).toFixed(1) + "%"); g.dataset.ok = 1; } catch (_) {} }
+}
+$("x-go").onclick = runXai; confirmBtn("h-clear", HK); confirmBtn("e-clear", EK);
+
+
 /* ---------- pages, team, plain-English reasons ---------- */
-const PAGES = ["analyze", "how", "stack", "team"];
+const PAGES = ["analyze", "dash", "live", "hist", "data", "xai", "arch", "how", "stack", "team"];
 const MENTOR = { n: "T. Vijay Nag", role: "Project Mentor" };
 const TEAM = [
   { n: "T. Sai Charan", r: "24P81A0549", nom: true, role: "Data preprocessing / Backend", d: "Cleaning, scaling and encoding the raw traffic records, and the server-side code behind the API." },
@@ -290,7 +530,7 @@ function route() {
   let h = (location.hash || "#analyze").slice(1); if (!PAGES.includes(h)) h = "analyze";
   PAGES.forEach(p => $("p-" + p).classList.toggle("hidden", p !== h));
   document.querySelectorAll("#nav a").forEach(a => { const on = a.dataset.p === h; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  if (h === "team") buildTeam(); closeModal(); window.scrollTo(0, 0);
+  if (h === "team") buildTeam(); if (h !== "live") stopLive(); if (h === "dash") renderDash(); if (h === "hist") renderHist(); if (h === "data") renderData(); if (h === "xai") renderXaiPage(); closeModal(); window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
 let teamBuilt = false, lastBtn = null;
@@ -318,8 +558,8 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 const FEAT = { duration: "how long the connection lasted", protocol_type: "the network protocol used", service: "the targeted service", flag: "the connection's status flag", src_bytes: "bytes sent to the target", dst_bytes: "bytes sent back by the target", land: "same source and destination address", wrong_fragment: "malformed packet fragments", urgent: "urgent packets", hot: "access to sensitive system areas", num_failed_logins: "failed login attempts", logged_in: "whether login succeeded", num_compromised: "compromised conditions", root_shell: "a root shell being obtained", su_attempted: "attempts to switch to root", num_root: "root-level accesses", num_file_creations: "files created", num_shells: "shell prompts opened", num_access_files: "access-control files touched", num_outbound_cmds: "outbound commands", is_host_login: "a host-level login", is_guest_login: "a guest login", count: "many connections to the same host recently", srv_count: "many connections to the same service recently", serror_rate: "the rate of half-open (SYN error) connections", srv_serror_rate: "the SYN error rate on the same service", rerror_rate: "the rate of rejected connections", srv_rerror_rate: "the rejection rate on the same service", same_srv_rate: "how often the same service is hit", diff_srv_rate: "how many different services are hit", srv_diff_host_rate: "the same service hit across many hosts", dst_host_count: "connection volume to the destination host", dst_host_srv_count: "connection volume to the destination service", dst_host_same_srv_rate: "repeated hits on the same destination service", dst_host_diff_srv_rate: "spread across different destination services", dst_host_same_src_port_rate: "reuse of the same source port", dst_host_srv_diff_host_rate: "the destination service being hit from many hosts", dst_host_serror_rate: "half-open connections to the destination host", dst_host_srv_serror_rate: "half-open connections to the destination service", dst_host_rerror_rate: "rejected connections to the destination host", dst_host_srv_rerror_rate: "rejected connections to the destination service" };
 const ATTACK = { DoS: "Denial of Service: traffic that tries to overwhelm a service so real users cannot reach it.", Probe: "Probing: the connection looks like scanning for open ports or live hosts before an attack.", R2L: "Remote to Local: an outsider appears to be trying to gain access without a valid account.", U2R: "User to Root: a normal user account appears to be trying to gain administrator rights." };
 const say = x => FEAT[x.feature] || x.feature;
-function renderReason(d) {
-  const box = $("why-text"); box.replaceChildren(); const att = d.label !== "normal";
+function renderReason(d, box = $("why-text")) {
+  box.replaceChildren(); const att = d.label !== "normal";
   const up = d.factors.filter(x => x.effect > .02).slice(0, 3), dn = d.factors.filter(x => x.effect < -.02).slice(0, 2), lines = [];
   if (att) {
     lines.push(ATTACK[d.label] || "");
@@ -382,7 +622,7 @@ $("go").onclick = async () => {
     else if ($("text").value.trim()) o = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: $("text").value }) };
     else throw new Error("Add a file, paste some rows, or pick an example first.");
     const [d] = await Promise.all([api("/api/analyze", o), new Promise(r => setTimeout(r, reduce ? 0 : 600))]);
-    show(d);
+    show(d); renderTraffic(d); saveAnalysis(d, fileObj ? fileObj.name : "Pasted rows");
   } catch (e) { toast(e.message); } finally { b.disabled = false; $("prog").classList.remove("on"); }
 };
 

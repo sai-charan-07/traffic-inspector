@@ -1,7 +1,7 @@
 """Flask server: serves the web page (../frontend) and the JSON API used by it."""
 import json, os
-import numpy as np, joblib
-from flask import Flask, jsonify, request, send_from_directory
+import numpy as np, pandas as pd, joblib
+from flask import Flask, Response, jsonify, request, send_from_directory
 from ids_core import COLS, parse_records  # noqa: F401  (ids_core must be importable to unpickle the model)
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -14,6 +14,10 @@ app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # reject uploads over 10 MB
 model = joblib.load(os.path.join(MODEL_DIR, "ids_model.joblib"))
 metrics = json.load(open(os.path.join(MODEL_DIR, "metrics.json")))
 samples = json.load(open(os.path.join(MODEL_DIR, "samples.json")))
+dataset = json.load(open(os.path.join(MODEL_DIR, "dataset_stats.json")))
+POOL = pd.read_csv(os.path.join(MODEL_DIR, "pool.csv"))          # held-out rows for the simulated live feed
+POOL_TRUTH = POOL.pop("truth").tolist()
+POOL_LABEL, POOL_PATT, _ = model.predict(POOL)                    # scored once at start-up
 
 
 def py(values):
@@ -35,6 +39,22 @@ def get_text():
             raise ValueError("File is not plain text/CSV.")
     data = request.get_json(silent=True) or request.form
     return (data.get("text") or "") if data else ""
+
+
+def traffic_profile(df, labels):
+    """Bytes and connection counts per class / protocol for one uploaded file."""
+    src, dst = df["src_bytes"], df["dst_bytes"]
+    cls = np.asarray(labels); att = cls != "normal"
+    by_class = {}
+    for c in model.classes:
+        m = cls == c
+        by_class[c] = {"rows": int(m.sum()), "src_bytes": int(src[m].sum()), "dst_bytes": int(dst[m].sum())}
+    protos = {}
+    for p in sorted(df["protocol_type"].unique()):
+        k = (df["protocol_type"] == p).values
+        protos[str(p)] = {"rows": int(k.sum()), "attacks": int((k & att).sum())}
+    return {"src_bytes": int(src.sum()), "dst_bytes": int(dst.sum()), "avg_bytes": float((src + dst).mean()),
+            "avg_window": float(df["count"].mean()), "by_class": by_class, "protocols": protos}
 
 
 @app.get("/")
@@ -74,7 +94,8 @@ def analyze():
     n_att = int((labels != "normal").sum())
     return jsonify({"total": len(df), "attacks": n_att, "normal": len(df) - n_att, "counts": counts,
                     "rows": [r for r in rows if r["label"] != "normal"] or rows[:20],
-                    "showing": "attacks" if n_att else "normal-sample"})
+                    "showing": "attacks" if n_att else "normal-sample",
+                    "traffic": traffic_profile(df, labels)})
 
 
 @app.post("/api/explain")
@@ -89,8 +110,35 @@ def explain():
         return err(str(e))
     labels, p_attack, _ = model.predict(df)
     out = model.explain(df)
-    out.update({"label": str(labels[0]), "attack_probability": round(float(p_attack[0]), 4)})
+    out.update({"label": str(labels[0]), "attack_probability": round(float(p_attack[0]), 4),
+                "probabilities": {c: round(float(v), 4) for c, v in zip(model.classes, model.predict(df)[2][0])}})
     return jsonify(out)
+
+
+@app.get("/api/live")
+def live():
+    """Simulated live feed: random held-out NSL-KDD records, already scored by the model."""
+    n = min(max(request.args.get("n", 4, type=int), 1), 20)
+    out = []
+    for i in np.random.choice(len(POOL), n, replace=False):
+        r = POOL.iloc[i]
+        out.append({"proto": str(r["protocol_type"]), "service": str(r["service"]), "flag": str(r["flag"]),
+                    "src_bytes": int(r["src_bytes"]), "dst_bytes": int(r["dst_bytes"]), "label": str(POOL_LABEL[i]),
+                    "attack_probability": round(float(POOL_PATT[i]), 4), "truth": POOL_TRUTH[i], "record": py(r.tolist())})
+    return jsonify({"rows": out, "simulated": True})
+
+
+@app.get("/api/dataset")
+def dataset_info():
+    return jsonify(dataset)
+
+
+@app.get("/api/sample_csv")
+def sample_csv():
+    n = min(max(request.args.get("n", 200, type=int), 1), 2000)
+    head = {"Content-Disposition": "attachment; filename=nsl-kdd-sample.csv"} if request.args.get("download") else {}
+    rows = POOL.sample(n) if request.args.get("shuffle") else POOL.iloc[:n]   # shuffle=1 gives a fresh random sample
+    return Response(rows[COLS].to_csv(index=False), mimetype="text/csv", headers=head)
 
 
 @app.errorhandler(413)
